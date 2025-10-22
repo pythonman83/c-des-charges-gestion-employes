@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cahier des charges - Système de gestion des employés</title>
+    <link rel="icon" type="image/x-icon" href="favicon.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            backdrop-filter: blur(10px);
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        section {
+            margin-bottom: 50px;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 5px solid #2196F3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        ul {
+            margin-left: 25px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .feature-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .checklist {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .checklist li {
+            padding: 10px;
+            padding-left: 40px;
+            position: relative;
+            background: #f8f9fa;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+
+        .checklist li:before {
+            content: "☐";
+            position: absolute;
+            left: 15px;
+            font-size: 1.5em;
+            color: #667eea;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            border-left: 3px solid #667eea;
+        }
+
+        .timeline-item {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .timeline-item:before {
+            content: "●";
+            position: absolute;
+            left: -38px;
+            font-size: 1.5em;
+            color: #667eea;
+            background: white;
+        }
+
+        .timeline-item h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .tech-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        .screenshot-placeholder {
+            background: #e9ecef;
+            border: 3px dashed #6c757d;
+            padding: 60px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 20px 0;
+            color: #6c757d;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- EN-TÊTE -->
+        <header>
+            <h1>📋 CAHIER DES CHARGES</h1>
+            <p>Système de gestion des employés</p>
+            <div class="badges">
+                <span class="badge">🎓 Projet de formation</span>
+                <span class="badge">⏱️ Durée : 5 jours</span>
+                <span class="badge">👥 Niveau : Débutant</span>
+                <span class="badge">💻 PHP + MySQL</span>
+            </div>
+        </header>
+
+        <div class="content">
+            
+            <!-- SECTION 1 : PRÉSENTATION -->
+            <section id="presentation">
+                <h2>📖 1. Présentation du projet</h2>
+                
+                <div class="info-box">
+                    <h3>🎯 Contexte</h3>
+                    <p>Vous êtes stagiaire dans une entreprise qui souhaite moderniser la gestion de ses employés. 
+                     <br>   Actuellement, les données sont gérées dans des fichiers Excel, ce qui pose des problèmes de cohérence et de sécurité.</p>
+                    <p><strong>Votre mission :</strong> Développer une application web permettant de gérer les employés de manière centralisée et sécurisée.</p>
+                </div>
+
+                <h3>🌟 Objectifs pédagogiques</h3>
+                <ul>
+                    <li>✅ Comprendre les bases de la programmation PHP</li>
+                    <li>✅ Maîtriser les interactions avec une base de données MySQL</li>
+                    <li>✅ Créer des formulaires web sécurisés</li>
+                    <li>✅ Apprendre les opérations CRUD (Create, Read, Update, Delete)</li>
+                    <li>✅ Découvrir PDO pour la sécurité des requêtes</li>
+                    <li>✅ Structurer un projet web professionnel</li>
+                </ul>
+
+                <h3>📊 Livrables attendus</h3>
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="feature-icon">💾</div>
+                        <h4>Base de données</h4>
+                        <ul>
+                            <li>Script SQL complet</li>
+                            <li>Tables avec relations</li>
+                            <li>Données de test</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <div class="feature-icon">🌐</div>
+                        <h4>Application Web</h4>
+                        <ul>
+                            <li>9 fichiers PHP/CSS</li>
+                            <li>Interface responsive</li>
+                            <li>Code commenté</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2 : FONCTIONNALITÉS -->
+            <section id="fonctionnalites">
+                <h2>⚙️ 2. Fonctionnalités à développer</h2>
+
+                <h3>📋 Vue d'ensemble</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fonctionnalité</th>
+                            <th>Description</th>
+                            <th>Priorité</th>
+                            <th>Difficulté</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>🏠 Page d'accueil</td>
+                            <td>Afficher la liste de tous les employés</td>
+                            <td><span class="highlight">Haute</span></td>
+                            <td>⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td>➕ Ajouter un employé</td>
+                            <td>Formulaire d'ajout avec validation</td>
+                            <td><span class="highlight">Haute</span></td>
+                            <td>⭐⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td>✏️ Modifier un employé</td>
+                            <td>Éditer les informations existantes</td>
+                            <td><span class="highlight">Haute</span></td>
+                            <td>⭐⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td>🔒 Activer/Désactiver</td>
+                            <td>Changer le statut avec raison</td>
+                            <td><span class="highlight">Haute</span></td>
+                            <td>⭐⭐⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td>🗑️ Supprimer un employé</td>
+                            <td>Suppression avec confirmation</td>
+                            <td>Moyenne</td>
+                            <td>⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td>📊 Statistiques</td>
+                            <td>Nombre total, actifs, inactifs</td>
+                            <td>Moyenne</td>
+                            <td>⭐⭐</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>🔍 Détails des fonctionnalités</h3>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h4>1️⃣ Page d'accueil (index.php)</h4>
+                    <p><strong>Affichage :</strong></p>
+                    <ul>
+                        <li>Titre de la page avec logo</li>
+                        <li>3 cartes de statistiques (Total / Actifs / Inactifs)</li>
+                        <li>Tableau avec tous les employés</li>
+                        <li>Colonnes : Matricule, Nom, Email, Département, Poste, Statut</li>
+                        <li>Boutons d'action pour chaque employé</li>
+                    </ul>
+                    <p><strong>Fonctionnalités :</strong></p>
+                    <ul>
+                        <li>Les employés inactifs apparaissent en grisé</li>
+                        <li>Badge vert "Actif" ou rouge "Inactif"</li>
+                        <li>Messages de succès/erreur en haut de page</li>
+                    </ul>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h4>2️⃣ Ajouter un employé (ajouter.php)</h4>
+                    <p><strong>Champs du formulaire :</strong></p>
+                    <ul>
+                        <li><strong>Matricule</strong> (obligatoire, unique) - Ex: EMP001</li>
+                        <li><strong>Nom</strong> (obligatoire) - Ex: Martinet</li>
+                        <li><strong>Prénom</strong> (obligatoire) - Ex: Jean</li>
+                        <li><strong>Email</strong> (obligatoire, unique, validation) - Ex: jean.martinet@mode83.net</li>
+                        <li><strong>Téléphone</strong> (optionnel) - Ex: 06 12 34 56 78</li>
+                        <li><strong>Département</strong> (obligatoire, menu déroulant)</li>
+                        <li><strong>Poste</strong> (optionnel) - Ex: Développeur</li>
+                        <li><strong>Salaire</strong> (optionnel, numérique) - Ex: 45000.00</li>
+                        <li><strong>Date d'embauche</strong> (obligatoire, date)</li>
+                    </ul>
+                    <p><strong>Validations :</strong></p>
+                    <ul>
+                        <li>Vérifier que les champs obligatoires sont remplis</li>
+                        <li>Valider le format de l'email</li>
+                        <li>Vérifier l'unicité du matricule et de l'email</li>
+                        <li>Afficher les erreurs en rouge si validation échoue</li>
+                    </ul>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h4>3️⃣ Modifier un employé (modifier.php)</h4>
+                    <p><strong>Fonctionnement :</strong></p>
+                    <ul>
+                        <li>Recevoir l'ID de l'employé dans l'URL (?id=5)</li>
+                        <li>Charger les données existantes depuis la base</li>
+                        <li>Pré-remplir le formulaire avec ces données</li>
+                        <li>Afficher le matricule et la date d'embauche (non modifiables)</li>
+                        <li>Permettre la modification des autres champs</li>
+                        <li>Enregistrer les modifications dans la base</li>
+                    </ul>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h4>4️⃣ Activer/Désactiver (toggle_status.php)</h4>
+                    <p><strong>Désactivation :</strong></p>
+                    <ul>
+                        <li>Afficher un formulaire demandant la raison</li>
+                        <li>Enregistrer : <code>est_actif = 0</code>, <code>date_desactivation = NOW()</code>, <code>raison_desactivation</code></li>
+                        <li>Message de confirmation avant désactivation</li>
+                    </ul>
+                    <p><strong>Activation :</strong></p>
+                    <ul>
+                        <li>Réactiver directement sans formulaire</li>
+                        <li>Enregistrer : <code>est_actif = 1</code>, effacer date et raison</li>
+                    </ul>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h4>5️⃣ Supprimer un employé (supprimer.php)</h4>
+                    <p><strong>Processus :</strong></p>
+                    <ul>
+                        <li>Recevoir l'ID dans l'URL</li>
+                        <li>Exécuter un DELETE dans la base</li>
+                        <li>Vérifier si la suppression a réussi</li>
+                        <li>Rediriger avec message de succès ou erreur</li>
+                        <li><strong>Attention :</strong> La suppression est irréversible !</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- SECTION 3 : ARCHITECTURE TECHNIQUE -->
+            <section id="architecture">
+                <h2>🏗️ 3. Architecture technique</h2>
+
+                <h3>💻 Technologies utilisées</h3>
+                <div class="tech-stack">
+                    <span class="tech-item">PHP 7.4+</span>
+                    <span class="tech-item">MySQL 5.7+</span>
+                    <span class="tech-item">PDO</span>
+                    <span class="tech-item">HTML5</span>
+                    <span class="tech-item">CSS3</span>
+                    <span class="tech-item">JavaScript (minimal)</span>
+                </div>
+
+                <h3>📂 Structure des fichiers</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fichier</th>
+                            <th>Type</th>
+                            <th>Rôle</th>
+                            <th>Lignes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>database.sql</code></td>
+                            <td>SQL</td>
+                            <td>Création de la base de données</td>
+                            <td>~150</td>
+                        </tr>
+                        <tr>
+                            <td><code>config.php</code></td>
+                            <td>PHP</td>
+                            <td>Configuration (identifiants DB)</td>
+                            <td>~50</td>
+                        </tr>
+                        <tr>
+                            <td><code>database.php</code></td>
+                            <td>PHP</td>
+                            <td>Connexion PDO</td>
+                            <td>~50</td>
+                        </tr>
+                        <tr>
+                            <td><code>index.php</code></td>
+                            <td>PHP</td>
+                            <td>Page d'accueil (liste)</td>
+                            <td>~200</td>
+                        </tr>
+                        <tr>
+                            <td><code>ajouter.php</code></td>
+                            <td>PHP</td>
+                            <td>Formulaire d'ajout</td>
+                            <td>~250</td>
+                        </tr>
+                        <tr>
+                            <td><code>modifier.php</code></td>
+                            <td>PHP</td>
+                            <td>Formulaire de modification</td>
+                            <td>~230</td>
+                        </tr>
+                        <tr>
+                            <td><code>toggle_status.php</code></td>
+                            <td>PHP</td>
+                            <td>Activer/Désactiver</td>
+                            <td>~220</td>
+                        </tr>
+                        <tr>
+                            <td><code>supprimer.php</code></td>
+                            <td>PHP</td>
+                            <td>Supprimer un employé</td>
+                            <td>~50</td>
+                        </tr>
+                        <tr>
+                            <td><code>style.css</code></td>
+                            <td>CSS</td>
+                            <td>Styles visuels</td>
+                            <td>~450</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>🗄️ Structure de la base de données</h3>
+                
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>Table : departements</h4>
+                        <ul>
+                            <li><strong>id</strong> (INT, PK, Auto-increment)</li>
+                            <li><strong>nom</strong> (VARCHAR 100, NOT NULL)</li>
+                            <li><strong>created_at</strong> (TIMESTAMP)</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Table : employes</h4>
+                        <ul>
+                            <li><strong>id</strong> (INT, PK, Auto-increment)</li>
+                            <li><strong>matricule</strong> (VARCHAR 20, UNIQUE)</li>
+                            <li><strong>nom</strong> (VARCHAR 100)</li>
+                            <li><strong>prenom</strong> (VARCHAR 100)</li>
+                            <li><strong>email</strong> (VARCHAR 255, UNIQUE)</li>
+                            <li><strong>telephone</strong> (VARCHAR 20)</li>
+                            <li><strong>departement_id</strong> (INT, FK)</li>
+                            <li><strong>poste</strong> (VARCHAR 100)</li>
+                            <li><strong>salaire</strong> (DECIMAL 10,2)</li>
+                            <li><strong>est_actif</strong> (BOOLEAN)</li>
+                            <li><strong>date_embauche</strong> (DATE)</li>
+                            <li><strong>date_desactivation</strong> (DATETIME)</li>
+                            <li><strong>raison_desactivation</strong> (TEXT)</li>
+                            <li><strong>created_at</strong> (TIMESTAMP)</li>
+                            <li><strong>updated_at</strong> (TIMESTAMP)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h3>🔗 Relation entre les tables</h3>
+                    <p><strong>employes.departement_id</strong> → <strong>departements.id</strong></p>
+                    <p>Type de relation : <strong>MANY-TO-ONE</strong> (Plusieurs employés dans un département)</p>
+                    <p>Contrainte : <code>ON DELETE RESTRICT</code> (Impossible de supprimer un département utilisé)</p>
+                </div>
+            </section>
+
+            <!-- SECTION 4 : EXIGENCES TECHNIQUES -->
+            <section id="exigences">
+                <h2>✅ 4. Exigences techniques</h2>
+
+                <h3>🔒 Sécurité (OBLIGATOIRE)</h3>
+                <div class="warning-box">
+                    <ul>
+                        <li>✅ <strong>Requêtes préparées</strong> avec PDO pour TOUTES les requêtes SQL</li>
+                        <li>✅ <strong>htmlspecialchars()</strong> pour afficher toutes les données utilisateur</li>
+                        <li>✅ <strong>Validation côté serveur</strong> (PHP) de tous les formulaires</li>
+                        <li>✅ <strong>trim()</strong> sur toutes les données textuelles</li>
+                        <li>✅ <strong>Gestion des erreurs</strong> avec try...catch</li>
+                        <li>✅ <strong>Messages clairs</strong> pour l'utilisateur (succès/erreur)</li>
+                    </ul>
+                </div>
+
+                <h3>🎨 Interface utilisateur</h3>
+                <ul>
+                    <li>Interface moderne et professionnelle</li>
+                    <li>Responsive (adaptation mobile/tablette)</li>
+                    <li>Couleurs cohérentes (palette bleu-violet fournie)</li>
+                    <li>Boutons avec icônes emoji pour clarté</li>
+                    <li>Feedback visuel (hover, focus)</li>
+                    <li>Messages de confirmation pour actions critiques</li>
+                </ul>
+
+                <h3>📝 Qualité du code</h3>
+                <ul>
+                    <li><strong>Commentaires :</strong> TOUS les fichiers doivent être commentés</li>
+                    <li><strong>Indentation :</strong> Code propre et lisible</li>
+                    <li><strong>Nommage :</strong> Variables et fonctions en français avec noms explicites</li>
+                    <li><strong>Organisation :</strong> Séparer logique PHP et affichage HTML</li>
+                    <li><strong>Pas de code répété :</strong> Utiliser require_once pour partager le code</li>
+                </ul>
+
+                <h3>🧪 Tests à effectuer</h3>
+                <div class="checklist">
+                    <li>Ajouter un employé avec toutes les données valides</li>
+                    <li>Tenter d'ajouter un employé avec email invalide</li>
+                    <li>Tenter d'ajouter un employé avec matricule existant</li>
+                    <li>Modifier un employé et vérifier l'enregistrement</li>
+                    <li>Désactiver un employé et vérifier qu'il apparaît en grisé</li>
+                    <li>Réactiver un employé désactivé</li>
+                    <li>Supprimer un employé et vérifier la disparition</li>
+                    <li>Vérifier que les statistiques se mettent à jour</li>
+                    <li>Tester sur mobile/tablette (responsive)</li>
+                    <li>Vérifier qu'aucune erreur PHP n'apparaît</li>
+                </div>
+            </section>
+
+            <!-- SECTION 5 : PLANNING -->
+            <section id="planning">
+                <h2>📅 5. Planning de réalisation (5 jours)</h2>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>Jour 1 : Installation et base de données</h4>
+                        <ul>
+                            <li>Installer XAMPP/WAMP</li>
+                            <li>Créer le dossier du projet</li>
+                            <li>Créer la base de données MySQL</li>
+                            <li>Créer les fichiers config.php et database.php</li>
+                            <li>Tester la connexion à la base</li>
+                        </ul>
+                        <p><strong>Livrable :</strong> Base de données fonctionnelle avec données de test</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>Jour 2 : Page d'accueil</h4>
+                        <ul>
+                            <li>Créer index.php (affichage de la liste)</li>
+                            <li>Afficher les employés dans un tableau</li>
+                            <li>Créer les cartes de statistiques</li>
+                            <li>Créer style.css (styles de base)</li>
+                            <li>Ajouter les boutons d'action</li>
+                        </ul>
+                        <p><strong>Livrable :</strong> Page d'accueil fonctionnelle avec liste</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>Jour 3 : Ajouter et modifier</h4>
+                        <ul>
+                            <li>Créer ajouter.php (formulaire d'ajout)</li>
+                            <li>Implémenter la validation des champs</li>
+                            <li>Créer modifier.php (formulaire de modification)</li>
+                            <li>Gérer le pré-remplissage des données</li>
+                            <li>Tester l'insertion et la mise à jour</li>
+                        </ul>
+                        <p><strong>Livrable :</strong> Ajout et modification fonctionnels</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>Jour 4 : Activer/Désactiver et Supprimer</h4>
+                        <ul>
+                            <li>Créer toggle_status.php</li>
+                            <li>Implémenter la désactivation avec raison</li>
+                            <li>Implémenter l'activation</li>
+                            <li>Créer supprimer.php</li>
+                            <li>Ajouter les confirmations JavaScript</li>
+                        </ul>
+                        <p><strong>Livrable :</strong> Toutes les fonctionnalités CRUD complètes</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>Jour 5 : Tests et finitions</h4>
+                        <ul>
+                            <li>Tester TOUTES les fonctionnalités</li>
+                            <li>Corriger les bugs</li>
+                            <li>Améliorer les styles CSS</li>
+                            <li>Vérifier le responsive</li>
+                            <li>Ajouter/améliorer les commentaires</li>
+                            <li>Préparer la présentation</li>
+                        </ul>
+                        <p><strong>Livrable :</strong> Projet complet, testé et documenté</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 6 : CRITÈRES D'ÉVALUATION -->
+            <section id="evaluation">
+                <h2>🎯 6. Critères d'évaluation</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Critère</th>
+                            <th>Points</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Fonctionnalités</strong></td>
+                            <td>40 pts</td>
+                            <td>Toutes les fonctionnalités fonctionnent correctement</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sécurité</strong></td>
+                            <td>20 pts</td>
+                            <td>Requêtes préparées, validation, htmlspecialchars()</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Interface</strong></td>
+                            <td>15 pts</td>
+                            <td>Design professionnel, responsive, ergonomie</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Qualité du code</strong></td>
+                            <td>15 pts</td>
+                            <td>Commentaires, organisation, lisibilité</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tests</strong></td>
+                            <td>10 pts</td>
+                            <td>Tests complets, gestion des erreurs</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="success-box">
+                    <h3>✨ Pour obtenir l'excellence (+ de 90 points)</h3>
+                    <ul>
+                        <li>✅ Toutes les fonctionnalités parfaitement opérationnelles</li>
+                        <li>✅ Code ultra-commenté et très lisible</li>
+                        <li>✅ Sécurité irréprochable</li>
+                        <li>✅ Interface moderne et intuitive</li>
+                        <li>✅ Tests exhaustifs sans aucun bug</li>
+                        <li>🌟 <strong>Bonus :</strong> Fonctionnalités supplémentaires (recherche, export, etc.)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- SECTION 7 : RESSOURCES -->
+            <section id="ressources">
+                <h2>📚 7. Ressources et aide</h2>
+
+                <h3>📖 Documentation recommandée</h3>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>PHP</h4>
+                        <ul>
+                            <li>Documentation officielle : <a href="https://www.php.net/docs.php" target="_blank">php.net</a></li>
+                            <li>PHP PDO Tutorial : <a href="https://www.php.net/manual/fr/book.pdo.php" target="_blank">php.net</a></li>
+                            <li>W3Schools PHP : <a href="https://www.w3schools.com/php/" target="_blank">w3schools.com</a></li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>MySQL</h4>
+                        <ul>
+                            <li>Documentation MySQL : <a href="https://dev.mysql.com/doc/" target="_blank">dev.mysql.com</a></li>
+                            <li>SQL Tutorial for Beginners : <a href="https://www.w3schools.com/sql/" target="_blank">w3schools.com</a></li>
+                            <li>phpMyAdmin User Guide : <a href="https://docs.phpmyadmin.net/en/latest/" target="_blank">docs.phpmyadmin.net</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>🆘 Besoin d'aide ?</h3>
+                <div class="info-box">
+                    <p><strong>Formateur disponible :</strong></p>
+                    <ul>
+                        <li>🕐 Lundi à Vendredi : 9h00 - 16h00</li>
+                        <li>📧 Email : jeanclaude.lugo@mode83.net</li>
+                        <li>💬 Slack : #formation-php</li>
+                    </ul>
+                    <p><strong>Conseils :</strong></p>
+                    <ul>
+                        <li>Ne restez pas bloqué plus de 30 minutes sur un problème</li>
+                        <li>Utilisez var_dump() et echo pour déboguer</li>
+                        <li>Lisez les messages d'erreur attentivement</li>
+                        <li>Testez chaque fonctionnalité au fur et à mesure</li>
+                    </ul>
+                </div>
+
+                <h3>💡 Conseils pour réussir</h3>
+                <div class="warning-box">
+                    <ul>
+                        <li>🎯 <strong>Commencez simple :</strong> Faites fonctionner le minimum, puis améliorez</li>
+                        <li>💾 <strong>Sauvegardez souvent :</strong> Utilisez Git ou faites des copies</li>
+                        <li>🧪 <strong>Testez régulièrement :</strong> Ne codez pas pendant 2h sans tester</li>
+                        <li>📝 <strong>Commentez au fur et à mesure :</strong> Plus facile que de commenter après</li>
+                        <li>🤝 <strong>Travaillez en équipe :</strong> Entraide encouragée (mais chacun son code !)</li>
+                        <li>⏰ <strong>Gérez votre temps :</strong> Suivez le planning proposé</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- SECTION 8 : BONUS -->
+            <section id="bonus">
+                <h2>🌟 8. Fonctionnalités bonus (Optionnel)</h2>
+
+                <p>Si vous terminez en avance, voici des fonctionnalités supplémentaires pour améliorer votre projet :</p>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="feature-icon">🔍</div>
+                        <h4>Recherche</h4>
+                        <p>Ajouter une barre de recherche pour filtrer les employés par nom, email ou département.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="feature-icon">📄</div>
+                        <h4>Pagination</h4>
+                        <p>Afficher 10 employés par page avec navigation (Précédent/Suivant).</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="feature-icon">📊</div>
+                        <h4>Graphiques</h4>
+                        <p>Afficher des graphiques de répartition par département (avec Chart.js).</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="feature-icon">📥</div>
+                        <h4>Export CSV</h4>
+                        <p>Permettre d'exporter la liste des employés en fichier Excel/CSV.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="feature-icon">📥</div>
+                        <h4>Export PDF</h4>
+                        <p>Permettre d'exporter la liste des employés en fichier PDF.</p>
+                    </div>
+
+                    
+
+                    <div class="card">
+                        <div class="feature-icon">🔐</div>
+                        <h4>Système de login</h4>
+                        <p>Ajouter une connexion administrateur pour accéder au système.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="feature-icon">📸</div>
+                        <h4>Photo de profil</h4>
+                        <p>Permettre l'upload d'une photo pour chaque employé.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- PIED DE PAGE -->
+        <div class="footer">
+            <h3>📞 Contact :</h3>
+            <p>Jean-Claude Lugo - Formateur chez MODE 83</p>
+            <p>📧 jeanclaude.lugo@mode83.net | ☎️ 06 40 51 02 08</p>
+            <p style="margin-top: 20px; opacity: 0.8;">Bonne chance dans votre projet ! 🚀</p>
+        </div>
+    </div>
+</body>
+</html>
